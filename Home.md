@@ -1,10 +1,10 @@
-# Microsphere Alibaba Druid - API Documentation
+# Microsphere [Alibaba Druid](https://github.com/alibaba/druid) - API Documentation
 
-Welcome to the **Microsphere Alibaba Druid** wiki! This documentation is auto-generated from the project source code and provides detailed information about each Java component.
+Welcome to the **Microsphere [Alibaba Druid](https://github.com/alibaba/druid)** wiki! This documentation is auto-generated from the project source code and provides detailed information about each Java component.
 
 ## Project Information
 
-- **Current Version:** `0.2.6-SNAPSHOT`
+- **Current Version:** `0.2.7-SNAPSHOT`
 - **Java Compatibility:** Java 17, Java 21, Java 25
 - **License:** Apache License 2.0
 - **Repository:** [microsphere-projects/microsphere-alibaba-druid](https://github.com/microsphere-projects/microsphere-alibaba-druid)
@@ -66,6 +66,13 @@ Welcome to the **Microsphere Alibaba Druid** wiki! This documentation is auto-ge
 **`io.microsphere.alibaba.druid.test`**
 
 - 📦 [AbstractAlibabaDruidTest](io-microsphere-alibaba-druid-test-AbstractAlibabaDruidTest) - Class - Since 1.0.0
+- 📦 [AlibabaDruidTestUtils](io-microsphere-alibaba-druid-test-AlibabaDruidTestUtils) - Class - Since 1.0.0
+
+**`io.microsphere.alibaba.druid.test.junit.jupiter`**
+
+- 🏷️ [AlibabaDruidRuntime](io-microsphere-alibaba-druid-test-junit-jupiter-AlibabaDruidRuntime) - Annotation - Since 1.0.0
+- 🏷️ [AlibabaDruidTest](io-microsphere-alibaba-druid-test-junit-jupiter-AlibabaDruidTest) - Annotation - Since 1.0.0
+- 📦 [AlibabaDruidTestExtension](io-microsphere-alibaba-druid-test-junit-jupiter-AlibabaDruidTestExtension) - Class - Since 1.0.0
 
 ## Quick Links
 

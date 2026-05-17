@@ -31,3 +31,7 @@
 **alibaba-druid-test**
 
 - [AbstractAlibabaDruidTest](io-microsphere-alibaba-druid-test-AbstractAlibabaDruidTest)
+- [AlibabaDruidRuntime](io-microsphere-alibaba-druid-test-junit-jupiter-AlibabaDruidRuntime)
+- [AlibabaDruidTest](io-microsphere-alibaba-druid-test-junit-jupiter-AlibabaDruidTest)
+- [AlibabaDruidTestExtension](io-microsphere-alibaba-druid-test-junit-jupiter-AlibabaDruidTestExtension)
+- [AlibabaDruidTestUtils](io-microsphere-alibaba-druid-test-AlibabaDruidTestUtils)
