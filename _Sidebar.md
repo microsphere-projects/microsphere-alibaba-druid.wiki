@@ -18,6 +18,7 @@
 - [AlibabaDruidProperties](io-microsphere-alibaba-druid-spring-boot-AlibabaDruidProperties)
 - [ConditionalOnAlibabaDruidAvailable](io-microsphere-alibaba-druid-spring-boot-condition-ConditionalOnAlibabaDruidAvailable)
 - [ConditionalOnAlibabaDruidEnabled](io-microsphere-alibaba-druid-spring-boot-condition-ConditionalOnAlibabaDruidEnabled)
+- [DruidDataSourcePoolMetadata](io-microsphere-alibaba-druid-spring-boot-metadata-DruidDataSourcePoolMetadata)
 
 **alibaba-druid-spring-cloud**
 
