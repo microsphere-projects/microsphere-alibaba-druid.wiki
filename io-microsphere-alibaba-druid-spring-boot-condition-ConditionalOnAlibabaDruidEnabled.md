@@ -9,6 +9,9 @@
 The `ConditionalOnProperty @ConditionalOnProperty` variant for Alibaba Druid :
 "microsphere.spring.boot.alibaba.druid.enabled" .
 
+### Example Usage
+<pre>{@code
+
 ### Declaration
 
 ```java
@@ -20,7 +23,7 @@ public @interface ConditionalOnAlibabaDruidEnabled
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.8-SNAPSHOT`
+- **Current Project Version:** `0.2.10-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -31,6 +34,17 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+@ConditionalOnAlibabaDruidEnabled
+  @Configuration
+  public class MyDruidConfiguration {
+      // Beans in this class are only registered when:
+      // microsphere.alibaba.druid.enabled=true (or property is absent)
+  }
+```
 
 ## Usage
 

@@ -11,6 +11,11 @@ The `GenericBeanPostProcessorAdapter` for `DruidDataSource`
 
     - `#initializeFilterBeans(DruidDataSource) Initialize` `Filter filter` beans if specified
 
+
+### Example Usage
+<pre>{@code
+  // Typically registered via @EnableAlibabaDruid; can also be registered manually:
+
 ### Declaration
 
 ```java
@@ -22,7 +27,7 @@ public class DruidDataSourceBeanPostProcessor extends GenericBeanPostProcessorAd
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.8-SNAPSHOT`
+- **Current Project Version:** `0.2.10-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -33,6 +38,49 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+// Typically registered via @EnableAlibabaDruid; can also be registered manually:
+  @Bean
+  public DruidDataSourceBeanPostProcessor druidDataSourceBeanPostProcessor() {
+      return new DruidDataSourceBeanPostProcessor(new Class[]{ LoggingStatementFilter.class });
+  }
+  // All Filter beans of the given classes will be added to every DruidDataSource bean
+  // before initialization.
+```
+
+### Method Examples
+
+#### `setBeanFactory`
+
+```java
+DruidDataSourceBeanPostProcessor processor = new DruidDataSourceBeanPostProcessor();
+  // Equivalent to: new DruidDataSourceBeanPostProcessor(new Class[]{ Filter.class })
+```
+
+```java
+DruidDataSourceBeanPostProcessor processor =
+      new DruidDataSourceBeanPostProcessor(new Class[]{ LoggingStatementFilter.class });
+  // Only LoggingStatementFilter beans will be added to DruidDataSource beans
+```
+
+```java
+// Called automatically by Spring for each DruidDataSource bean before initialization
+  // Adds all Filter beans of the configured classes to druidDataSource.getProxyFilters()
+```
+
+```java
+// Called automatically by processBeforeInitialization
+  initializeFilterBeans(druidDataSource);
+  // All sorted Filter beans are added to druidDataSource.getProxyFilters()
+```
+
+```java
+// Injected automatically by Spring when the processor is registered as a bean
+  processor.setBeanFactory(applicationContext);
+```
 
 ## Usage
 
@@ -62,7 +110,45 @@ import io.microsphere.alibaba.druid.spring.beans.factory.config.DruidDataSourceB
 
 | Method | Description |
 |--------|-------------|
-| `setBeanFactory` |  |
+| `setBeanFactory` | The Spring Bean Name of `DruidDataSourceBeanPostProcessor` |
+
+### Method Details
+
+#### `setBeanFactory`
+
+```java
+public void setBeanFactory(BeanFactory beanFactory)
+```
+
+The Spring Bean Name of `DruidDataSourceBeanPostProcessor`
+/
+public static final String BEAN_NAME = "druidDataSourceBeanPostProcessor";
+
+private final Class[] filterBeanClasses;
+
+private BeanFactory beanFactory;
+
+/**
+Create a `DruidDataSourceBeanPostProcessor` that adds all `Filter` beans
+(regardless of subtype) to every `DruidDataSource`.
+
+### Example Usage
+<pre>`DruidDataSourceBeanPostProcessor processor = new DruidDataSourceBeanPostProcessor();
+  // Equivalent to: new DruidDataSourceBeanPostProcessor(new Class[]{ Filter.class `)
+}</pre>
+/
+public DruidDataSourceBeanPostProcessor() {
+this(of(Filter.class));
+}
+
+/**
+Create a `DruidDataSourceBeanPostProcessor` with the specified filter bean classes.
+
+### Example Usage
+<pre>`DruidDataSourceBeanPostProcessor processor =
+      new DruidDataSourceBeanPostProcessor(new Class[]{ LoggingStatementFilter.class `);
+  // Only LoggingStatementFilter beans will be added to DruidDataSource beans
+}</pre>
 
 ## See Also
 

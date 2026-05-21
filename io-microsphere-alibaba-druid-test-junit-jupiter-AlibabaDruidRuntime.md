@@ -39,6 +39,11 @@ Alibaba Druid's runtime component into test class fields or method parameters, t
         Y
         Y
         Y
+    
+
+
+### Example Usage
+<pre>{@code
 
 ### Declaration
 
@@ -51,7 +56,7 @@ public @interface AlibabaDruidRuntime
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.8-SNAPSHOT`
+- **Current Project Version:** `0.2.10-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -62,6 +67,28 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+@AlibabaDruidTest
+  class MyTest {
+
+      // Instance field injection
+      @AlibabaDruidRuntime
+      private DruidDataSource druidDataSource;
+
+      // Static field injection
+      @AlibabaDruidRuntime
+      private static DataSource dataSource;
+
+      // Method parameter injection
+      @Test
+      void test(@AlibabaDruidRuntime DruidDataSource ds) {
+          assertNotNull(ds);
+      }
+  }
+```
 
 ## Usage
 

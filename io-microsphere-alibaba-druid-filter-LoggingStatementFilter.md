@@ -8,6 +8,20 @@
 
 Logging `StatementProxy` `Filter`
 
+### Example Usage
+<pre>`// Register LoggingStatementFilter with a DruidDataSource
+  DruidDataSource dataSource = new DruidDataSource();
+  dataSource.getProxyFilters().add(new LoggingStatementFilter());
+  dataSource.init();
+
+  // All executed statements will be logged at DEBUG level
+  Connection connection = dataSource.getConnection();
+  Statement statement = connection.createStatement();
+  statement.execute("SELECT id, name FROM users");
+  statement.close();
+  connection.close();
+`</pre>
+
 ### Declaration
 
 ```java
@@ -19,7 +33,7 @@ public class LoggingStatementFilter extends AbstractStatementFilter
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.8-SNAPSHOT`
+- **Current Project Version:** `0.2.10-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -30,6 +44,22 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+// Register LoggingStatementFilter with a DruidDataSource
+  DruidDataSource dataSource = new DruidDataSource();
+  dataSource.getProxyFilters().add(new LoggingStatementFilter());
+  dataSource.init();
+
+  // All executed statements will be logged at DEBUG level
+  Connection connection = dataSource.getConnection();
+  Statement statement = connection.createStatement();
+  statement.execute("SELECT id, name FROM users");
+  statement.close();
+  connection.close();
+```
 
 ## Usage
 

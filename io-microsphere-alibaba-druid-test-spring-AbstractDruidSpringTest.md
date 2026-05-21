@@ -8,6 +8,9 @@
 
 Abstract Spring Test for Alibaba Druid
 
+### Example Usage
+<pre>{@code
+
 ### Declaration
 
 ```java
@@ -19,7 +22,7 @@ public abstract class AbstractDruidSpringTest extends AbstractAlibabaDruidTest
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.8-SNAPSHOT`
+- **Current Project Version:** `0.2.10-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -30,6 +33,21 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+@ExtendWith(SpringExtension.class)
+  @ContextConfiguration(classes = {
+      LoggingStatementFilter.class,
+      DruidDataSourceTestConfiguration.class,
+      MySpringTest.class,
+  })
+  @EnableAlibabaDruid(filterBeanClasses = LoggingStatementFilter.class)
+  public class MySpringTest extends AbstractDruidSpringTest {
+      // All AbstractAlibabaDruidTest tests run with a Spring-managed DruidDataSource
+  }
+```
 
 ## Usage
 

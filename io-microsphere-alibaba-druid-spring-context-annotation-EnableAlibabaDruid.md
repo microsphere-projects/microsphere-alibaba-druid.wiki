@@ -8,6 +8,9 @@
 
 The Spring annotation enables the features of Alibaba Druid
 
+### Example Usage
+<pre>{@code
+
 ### Declaration
 
 ```java
@@ -19,7 +22,7 @@ public @interface EnableAlibabaDruid
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.8-SNAPSHOT`
+- **Current Project Version:** `0.2.10-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -30,6 +33,23 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+@Configuration
+  @EnableAlibabaDruid(filterBeanClasses = LoggingStatementFilter.class)
+  public class AppConfig {
+
+      @Bean(initMethod = "init", destroyMethod = "close")
+      public DruidDataSource dataSource() {
+          DruidDataSource ds = new DruidDataSource();
+          ds.setUrl("jdbc:h2:mem:test");
+          ds.setDriverClassName("org.h2.Driver");
+          return ds;
+      }
+  }
+```
 
 ## Usage
 

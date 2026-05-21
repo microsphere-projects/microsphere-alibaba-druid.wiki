@@ -10,6 +10,9 @@ The composite `Conditional` for Alibaba Druid :
 `ConditionalOnAlibabaDruidEnabled @ConditionalOnAlibabaDruidEnabled` and
 `ConditionalOnClass @ConditionalOnClass` for `DruidDataSource`.
 
+### Example Usage
+<pre>{@code
+
 ### Declaration
 
 ```java
@@ -21,7 +24,7 @@ public @interface ConditionalOnAlibabaDruidAvailable
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.8-SNAPSHOT`
+- **Current Project Version:** `0.2.10-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -32,6 +35,18 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+@ConditionalOnAlibabaDruidAvailable
+  @Configuration
+  public class MyDruidConfiguration {
+      // Beans in this class are only registered when:
+      // 1. DruidDataSource is on the classpath, AND
+      // 2. microsphere.alibaba.druid.enabled=true (or not set)
+  }
+```
 
 ## Usage
 

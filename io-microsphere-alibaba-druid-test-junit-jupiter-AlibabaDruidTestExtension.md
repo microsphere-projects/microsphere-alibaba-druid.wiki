@@ -8,6 +8,10 @@
 
 The JUnit Jupiter Test `Extension` of Alibaba Druid Test
 
+### Example Usage
+<pre>{@code
+  // AlibabaDruidTestExtension is automatically registered via @AlibabaDruidTest
+
 ### Declaration
 
 ```java
@@ -19,7 +23,7 @@ class AlibabaDruidTestExtension implements BeforeAllCallback, AfterAllCallback, 
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.8-SNAPSHOT`
+- **Current Project Version:** `0.2.10-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -30,6 +34,23 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+// AlibabaDruidTestExtension is automatically registered via @AlibabaDruidTest
+  @AlibabaDruidTest
+  class MyDruidTest {
+
+      @AlibabaDruidRuntime
+      private DruidDataSource druidDataSource;
+
+      @Test
+      void test() {
+          assertNotNull(druidDataSource);
+      }
+  }
+```
 
 ## Usage
 

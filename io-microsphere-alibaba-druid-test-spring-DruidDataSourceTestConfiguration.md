@@ -8,6 +8,9 @@
 
 `DruidDataSource` Test Configuration
 
+### Example Usage
+<pre>{@code
+
 ### Declaration
 
 ```java
@@ -19,7 +22,7 @@ public class DruidDataSourceTestConfiguration
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.8-SNAPSHOT`
+- **Current Project Version:** `0.2.10-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -30,6 +33,30 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+@ExtendWith(SpringExtension.class)
+  @ContextConfiguration(classes = {
+      DruidDataSourceTestConfiguration.class,
+      LoggingStatementFilter.class,
+  })
+  public class MyTest extends AbstractDruidSpringTest {
+      // DruidDataSourceTestConfiguration provides the DruidDataSource bean
+  }
+```
+
+### Method Examples
+
+#### `dataSource`
+
+```java
+// Registered automatically when DruidDataSourceTestConfiguration is imported
+  // Each call returns a new DruidDataSource configured from META-INF/druid/h2.properties
+  DruidDataSource ds = beanFactory.getBean(DruidDataSource.class);
+  assertNotNull(ds);
+```
 
 ## Usage
 
@@ -59,7 +86,24 @@ import io.microsphere.alibaba.druid.test.spring.DruidDataSourceTestConfiguration
 
 | Method | Description |
 |--------|-------------|
-| `dataSource` |  |
+| `dataSource` | Create a prototype-scoped `DruidDataSource` bean configured from the default H2 properties. |
+
+### Method Details
+
+#### `dataSource`
+
+```java
+public DruidDataSource dataSource()
+```
+
+Create a prototype-scoped `DruidDataSource` bean configured from the default H2 properties.
+
+### Example Usage
+<pre>`// Registered automatically when DruidDataSourceTestConfiguration is imported
+  // Each call returns a new DruidDataSource configured from META-INF/druid/h2.properties
+  DruidDataSource ds = beanFactory.getBean(DruidDataSource.class);
+  assertNotNull(ds);
+`</pre>
 
 ## See Also
 

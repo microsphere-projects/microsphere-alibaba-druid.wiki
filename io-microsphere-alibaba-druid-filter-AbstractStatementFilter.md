@@ -16,6 +16,13 @@ The implementation class has two scenarios mainly:
     
     - Two-Phase Operations : `#beforeExecute(StatementProxy, String)` and
     `#afterExecute(StatementProxy, String, Object, Throwable)` should be overridden.
+    
+
+
+### Example Usage
+<pre>{@code
+  // Create a custom filter by extending AbstractStatementFilter
+  public class MyStatementFilter extends AbstractStatementFilter {
 
 ### Declaration
 
@@ -28,7 +35,7 @@ public abstract class AbstractStatementFilter extends FilterAdapter
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.8-SNAPSHOT`
+- **Current Project Version:** `0.2.10-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -39,6 +46,42 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+// Create a custom filter by extending AbstractStatementFilter
+  public class MyStatementFilter extends AbstractStatementFilter {
+
+      @Override
+      protected void beforeExecute(StatementProxy statement, String resourceName) {
+          System.out.println("Before executing: " + resourceName);
+      }
+
+      @Override
+      protected void afterExecute(StatementProxy statement, String resourceName,
+                                  Object result, Throwable failure) {
+          System.out.println("After executing: " + resourceName + ", result: " + result);
+      }
+  }
+
+  // Register the filter with a DruidDataSource
+  DruidDataSource dataSource = new DruidDataSource();
+  dataSource.getProxyFilters().add(new MyStatementFilter());
+  dataSource.init();
+```
+
+### Method Examples
+
+#### `init`
+
+```java
+DruidDataSource druidDataSource = new DruidDataSource();
+  druidDataSource.setValidationQuery("SELECT 1");
+  druidDataSource.getProxyFilters().add(new MyStatementFilter());
+  // init() is called internally by DruidDataSource during initialization
+  druidDataSource.init();
+```
 
 ## Usage
 
@@ -68,7 +111,7 @@ import io.microsphere.alibaba.druid.filter.AbstractStatementFilter;
 
 | Method | Description |
 |--------|-------------|
-| `init` |  |
+| `init` | Initialize this filter with the given `DataSourceProxy`. |
 | `preparedStatement_execute` |  |
 | `preparedStatement_executeQuery` |  |
 | `preparedStatement_executeUpdate` |  |
@@ -82,6 +125,25 @@ import io.microsphere.alibaba.druid.filter.AbstractStatementFilter;
 | `statement_executeUpdate` |  |
 | `statement_executeUpdate` |  |
 | `statement_executeUpdate` |  |
+
+### Method Details
+
+#### `init`
+
+```java
+public final void init(DataSourceProxy dataSource)
+```
+
+Initialize this filter with the given `DataSourceProxy`.
+Extracts and caches the validation SQL query from the data source if it is a `DruidDataSource`.
+
+### Example Usage
+<pre>`DruidDataSource druidDataSource = new DruidDataSource();
+  druidDataSource.setValidationQuery("SELECT 1");
+  druidDataSource.getProxyFilters().add(new MyStatementFilter());
+  // init() is called internally by DruidDataSource during initialization
+  druidDataSource.init();
+`</pre>
 
 ## See Also
 

@@ -8,6 +8,11 @@
 
 Abstract Test for Alibaba Druid
 
+### Example Usage
+<pre>{@code
+  // Extend AbstractAlibabaDruidTest to create a custom Druid filter test
+  public class MyFilterTest extends AbstractAlibabaDruidTest {
+
 ### Declaration
 
 ```java
@@ -19,7 +24,7 @@ public abstract class AbstractAlibabaDruidTest
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.8-SNAPSHOT`
+- **Current Project Version:** `0.2.10-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -30,6 +35,19 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+// Extend AbstractAlibabaDruidTest to create a custom Druid filter test
+  public class MyFilterTest extends AbstractAlibabaDruidTest {
+
+      @Override
+      protected void customize(DruidDataSource dataSource) {
+          dataSource.getProxyFilters().add(new LoggingStatementFilter());
+      }
+  }
+```
 
 ## Usage
 

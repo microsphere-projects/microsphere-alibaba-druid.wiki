@@ -8,6 +8,14 @@
 
 The Auto-Configuration for Alibaba Druid
 
+### Example Usage
+<pre>`# application.properties
+  microsphere.alibaba.druid.enabled=true
+
+  # The auto-configuration registers a DruidDataSourceBeanPostProcessor and
+  # a DataSourcePoolMetadataProvider automatically when DruidDataSource is on the classpath.
+`</pre>
+
 ### Declaration
 
 ```java
@@ -19,7 +27,7 @@ public class AlibabaDruidAutoConfiguration
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.8-SNAPSHOT`
+- **Current Project Version:** `0.2.10-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -30,6 +38,32 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+# application.properties
+  microsphere.alibaba.druid.enabled=true
+
+  # The auto-configuration registers a DruidDataSourceBeanPostProcessor and
+  # a DataSourcePoolMetadataProvider automatically when DruidDataSource is on the classpath.
+```
+
+### Method Examples
+
+#### `druidDataSourceBeanPostProcessor`
+
+```java
+// Registered automatically by Spring Boot auto-configuration
+  // Adds configured Filter beans to every DruidDataSource bean before initialization
+```
+
+#### `druidDataSourcePoolMetadataProvider`
+
+```java
+// Registered automatically when a DruidDataSource bean is present
+  // Enables Spring Boot Actuator pool metrics for Druid data sources
+```
 
 ## Usage
 
@@ -59,8 +93,38 @@ import io.microsphere.alibaba.druid.spring.boot.autoconfigure.AlibabaDruidAutoCo
 
 | Method | Description |
 |--------|-------------|
-| `druidDataSourceBeanPostProcessor` |  |
-| `druidDataSourcePoolMetadataProvider` |  |
+| `druidDataSourceBeanPostProcessor` | Register a `DruidDataSourceBeanPostProcessor` bean configured with filter classes |
+| `druidDataSourcePoolMetadataProvider` | Register a `DataSourcePoolMetadataProvider` that unwraps a `DruidDataSource` and |
+
+### Method Details
+
+#### `druidDataSourceBeanPostProcessor`
+
+```java
+public BeanPostProcessor druidDataSourceBeanPostProcessor(AlibabaDruidProperties alibabaDruidProperties)
+```
+
+Register a `DruidDataSourceBeanPostProcessor` bean configured with filter classes
+from `AlibabaDruidProperties`.
+
+### Example Usage
+<pre>`// Registered automatically by Spring Boot auto-configuration
+  // Adds configured Filter beans to every DruidDataSource bean before initialization
+`</pre>
+
+#### `druidDataSourcePoolMetadataProvider`
+
+```java
+public DataSourcePoolMetadataProvider druidDataSourcePoolMetadataProvider()
+```
+
+Register a `DataSourcePoolMetadataProvider` that unwraps a `DruidDataSource` and
+returns a `DruidDataSourcePoolMetadata`.
+
+### Example Usage
+<pre>`// Registered automatically when a DruidDataSource bean is present
+  // Enables Spring Boot Actuator pool metrics for Druid data sources
+`</pre>
 
 ## See Also
 

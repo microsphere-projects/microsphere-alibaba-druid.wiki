@@ -8,6 +8,12 @@
 
 The constants of Alibaba Druid Properties
 
+### Example Usage
+<pre>`// Access the property name prefix for Alibaba Druid
+  String prefix = PropertyConstants.ALIBABA_DRUID_PROPERTY_NAME_PREFIX;
+  // prefix == "microsphere.alibaba.druid"
+`</pre>
+
 ### Declaration
 
 ```java
@@ -19,7 +25,7 @@ public interface PropertyConstants
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.8-SNAPSHOT`
+- **Current Project Version:** `0.2.10-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -30,6 +36,14 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+// Access the property name prefix for Alibaba Druid
+  String prefix = PropertyConstants.ALIBABA_DRUID_PROPERTY_NAME_PREFIX;
+  // prefix == "microsphere.alibaba.druid"
+```
 
 ## Usage
 

@@ -8,6 +8,14 @@
 
 The Spring Cloud Auto-Configuration for Alibaba Druid
 
+### Example Usage
+<pre>`# application.properties
+  microsphere.alibaba.druid.enabled=true
+
+  # When Spring Cloud is on the classpath and Alibaba Druid is available,
+  # this auto-configuration registers Druid features with Spring Cloud Actuator.
+`</pre>
+
 ### Declaration
 
 ```java
@@ -19,7 +27,7 @@ public class AlibabaDruidCloudAutoConfiguration
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.8-SNAPSHOT`
+- **Current Project Version:** `0.2.10-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -30,6 +38,26 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+# application.properties
+  microsphere.alibaba.druid.enabled=true
+
+  # When Spring Cloud is on the classpath and Alibaba Druid is available,
+  # this auto-configuration registers Druid features with Spring Cloud Actuator.
+```
+
+### Method Examples
+
+#### `alibabaDruidFeatures`
+
+```java
+// Registered automatically by Spring Cloud when features are enabled
+  // Exposes "microsphere.alibaba.druid.DruidDataSource" and
+  // "microsphere.alibaba.druid.Filter" named features if the beans are present
+```
 
 ## Usage
 
@@ -59,7 +87,7 @@ import io.microsphere.alibaba.druid.spring.cloud.autoconfigure.AlibabaDruidCloud
 
 | Method | Description |
 |--------|-------------|
-| `alibabaDruidFeatures` |  |
+| `alibabaDruidFeatures` | The bean name of `HasFeatures` |
 
 ## See Also
 

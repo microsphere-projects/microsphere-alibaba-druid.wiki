@@ -8,6 +8,10 @@
 
 `BeanCapableImportCandidate`
 
+### Example Usage
+<pre>{@code
+  // AlibabaDruidRegistrar is automatically activated via @EnableAlibabaDruid
+
 ### Declaration
 
 ```java
@@ -19,7 +23,7 @@ class AlibabaDruidRegistrar extends BeanCapableImportCandidate implements Import
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.8-SNAPSHOT`
+- **Current Project Version:** `0.2.10-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -30,6 +34,28 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+// AlibabaDruidRegistrar is automatically activated via @EnableAlibabaDruid
+  @Configuration
+  @EnableAlibabaDruid(filterBeanClasses = LoggingStatementFilter.class)
+  public class AppConfig { }
+  // AlibabaDruidRegistrar registers DruidDataSourceBeanPostProcessor with the given filter classes
+```
+
+### Method Examples
+
+#### `registerBeanDefinitions`
+
+```java
+// Invoked automatically by Spring when @EnableAlibabaDruid is present on a @Configuration class
+  @EnableAlibabaDruid(filterBeanClasses = LoggingStatementFilter.class)
+  @Configuration
+  public class AppConfig { }
+  // A DruidDataSourceBeanPostProcessor bean is registered with LoggingStatementFilter class
+```
 
 ## Usage
 
@@ -59,7 +85,22 @@ import io.microsphere.alibaba.druid.spring.context.annotation.AlibabaDruidRegist
 
 | Method | Description |
 |--------|-------------|
-| `registerBeanDefinitions` |  |
+| `registerBeanDefinitions` | Register `DruidDataSourceBeanPostProcessor` bean definition with filter bean classes |
+
+### Method Details
+
+#### `registerBeanDefinitions`
+
+```java
+public void registerBeanDefinitions(AnnotationMetadata metadata, BeanDefinitionRegistry registry)
+```
+
+Register `DruidDataSourceBeanPostProcessor` bean definition with filter bean classes
+extracted from the `EnableAlibabaDruid` annotation metadata.
+
+### Example Usage
+<pre>{@code
+  // Invoked automatically by Spring when @EnableAlibabaDruid is present on a @Configuration class
 
 ## See Also
 

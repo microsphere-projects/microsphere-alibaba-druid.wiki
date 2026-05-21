@@ -8,6 +8,17 @@
 
 The utils class of Alibaba Druid Test.
 
+### Example Usage
+<pre>`// Load the default H2 properties and build a DruidDataSource
+  Properties properties = AlibabaDruidTestUtils.getDefaultProperties();
+  DruidDataSource dataSource = AlibabaDruidTestUtils.buildDruidDataSource(properties);
+  dataSource.init();
+
+  // Or use the convenience method directly
+  DruidDataSource defaultDataSource = AlibabaDruidTestUtils.buildDefaultDruidDataSource();
+  defaultDataSource.init();
+`</pre>
+
 ### Declaration
 
 ```java
@@ -19,7 +30,7 @@ public abstract class AlibabaDruidTestUtils
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.8-SNAPSHOT`
+- **Current Project Version:** `0.2.10-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -30,6 +41,66 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+// Load the default H2 properties and build a DruidDataSource
+  Properties properties = AlibabaDruidTestUtils.getDefaultProperties();
+  DruidDataSource dataSource = AlibabaDruidTestUtils.buildDruidDataSource(properties);
+  dataSource.init();
+
+  // Or use the convenience method directly
+  DruidDataSource defaultDataSource = AlibabaDruidTestUtils.buildDefaultDruidDataSource();
+  defaultDataSource.init();
+```
+
+### Method Examples
+
+#### `getDefaultProperties`
+
+```java
+Properties properties = AlibabaDruidTestUtils.getDefaultProperties();
+  // properties.getProperty("druid.name")           == "h2"
+  // properties.getProperty("druid.url")            == "jdbc:h2:mem:test_mem"
+  // properties.getProperty("druid.username")       == "sa"
+  // properties.getProperty("druid.driverClassName")== "org.h2.Driver"
+```
+
+#### `loadProperties`
+
+```java
+Properties properties = AlibabaDruidTestUtils.loadProperties("META-INF/druid/h2.properties");
+  assertEquals("h2", properties.getProperty("druid.name"));
+```
+
+#### `loadProperties`
+
+```java
+Properties properties = AlibabaDruidTestUtils.loadProperties(new String[]{"name = value", "key = data"});
+  assertEquals("value", properties.getProperty("name"));
+  assertEquals("data", properties.getProperty("key"));
+```
+
+#### `buildDefaultDruidDataSource`
+
+```java
+DruidDataSource dataSource = AlibabaDruidTestUtils.buildDefaultDruidDataSource();
+  dataSource.init();
+  Connection connection = dataSource.getConnection();
+  // use connection ...
+  connection.close();
+  dataSource.close();
+```
+
+#### `buildDruidDataSource`
+
+```java
+Properties properties = AlibabaDruidTestUtils.getDefaultProperties();
+  DruidDataSource dataSource = AlibabaDruidTestUtils.buildDruidDataSource(properties);
+  dataSource.init();
+  dataSource.close();
+```
 
 ## Usage
 
@@ -83,6 +154,11 @@ public static Properties loadProperties(String resourceName)
 
 Load `Properties` from the specified resource name
 
+### Example Usage
+<pre>`Properties properties = AlibabaDruidTestUtils.loadProperties("META-INF/druid/h2.properties");
+  assertEquals("h2", properties.getProperty("druid.name"));
+`</pre>
+
 #### `loadProperties`
 
 ```java
@@ -90,6 +166,12 @@ public static Properties loadProperties(String[] keyValuePairs)
 ```
 
 Load `Properties` from the specified key-value pairs
+
+### Example Usage
+<pre>`Properties properties = AlibabaDruidTestUtils.loadProperties(new String[]{"name = value", "key = data"`);
+  assertEquals("value", properties.getProperty("name"));
+  assertEquals("data", properties.getProperty("key"));
+}</pre>
 
 #### `buildDefaultDruidDataSource`
 
@@ -106,6 +188,13 @@ public static DruidDataSource buildDruidDataSource(Properties properties)
 ```
 
 Build `DruidDataSource` from the `#getDefaultProperties()`
+
+### Example Usage
+<pre>`Properties properties = AlibabaDruidTestUtils.getDefaultProperties();
+  DruidDataSource dataSource = AlibabaDruidTestUtils.buildDruidDataSource(properties);
+  dataSource.init();
+  dataSource.close();
+`</pre>
 
 ---
 
