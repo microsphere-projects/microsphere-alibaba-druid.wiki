@@ -6,7 +6,12 @@
 
 ## Overview
 
-The Spring annotation enables the features of Alibaba Druid
+The Spring annotation enables the features of Alibaba Druid.
+
+
+
+The `Filter` implementations will be initialized and added into `DruidDataSource` if they are defined in
+Spring Factories config `META-INF/spring.factories`.
 
 ### Example Usage
 <pre>{@code
@@ -22,7 +27,7 @@ public @interface EnableAlibabaDruid
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.10-SNAPSHOT`
+- **Current Project Version:** `0.2.11-SNAPSHOT`
 
 ## Version Compatibility
 

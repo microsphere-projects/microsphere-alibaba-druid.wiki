@@ -23,7 +23,7 @@ class AlibabaDruidRegistrar extends BeanCapableImportCandidate implements Import
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.10-SNAPSHOT`
+- **Current Project Version:** `0.2.11-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -40,7 +40,7 @@ This component is tested and compatible with the following Java versions:
 ```java
 // AlibabaDruidRegistrar is automatically activated via @EnableAlibabaDruid
   @Configuration
-  @EnableAlibabaDruid(filterBeanClasses = LoggingStatementFilter.class)
+  @EnableAlibabaDruid(filterBeanClasses = AbstractStatementFilter.class)
   public class AppConfig { }
   // AlibabaDruidRegistrar registers DruidDataSourceBeanPostProcessor with the given filter classes
 ```
