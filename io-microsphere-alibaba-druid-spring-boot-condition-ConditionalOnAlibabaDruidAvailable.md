@@ -24,7 +24,7 @@ public @interface ConditionalOnAlibabaDruidAvailable
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.13-SNAPSHOT`
+- **Current Project Version:** `0.2.14-SNAPSHOT`
 
 ## Version Compatibility
 

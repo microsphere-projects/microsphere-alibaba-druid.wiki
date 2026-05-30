@@ -27,7 +27,7 @@ public @interface EnableAlibabaDruid
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.13-SNAPSHOT`
+- **Current Project Version:** `0.2.14-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -43,7 +43,7 @@ This component is tested and compatible with the following Java versions:
 
 ```java
 @Configuration
-  @EnableAlibabaDruid(filterBeanClasses = LoggingStatementFilter.class)
+  @EnableAlibabaDruid(filterClasses = LoggingStatementFilter.class)
   public class AppConfig {
 
       @Bean(initMethod = "init", destroyMethod = "close")
