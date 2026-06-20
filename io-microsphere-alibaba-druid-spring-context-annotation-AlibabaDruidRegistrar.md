@@ -15,7 +15,7 @@
 ### Declaration
 
 ```java
-class AlibabaDruidRegistrar extends BeanCapableImportCandidate implements ImportBeanDefinitionRegistrar
+class AlibabaDruidRegistrar extends AnnotatedBeanCapableImportBeanDefinitionRegistrar<EnableAlibabaDruid>
 ```
 
 **Author:** Mercy
@@ -23,7 +23,7 @@ class AlibabaDruidRegistrar extends BeanCapableImportCandidate implements Import
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.14-SNAPSHOT`
+- **Current Project Version:** `0.2.17-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -67,18 +67,10 @@ Add the following dependency to your `pom.xml`:
 import io.microsphere.alibaba.druid.spring.context.annotation.AlibabaDruidRegistrar;
 ```
 
-## API Reference
-
-### Public Methods
-
-| Method | Description |
-|--------|-------------|
-| `registerBeanDefinitions` |  |
-
 ## See Also
 
 - `EnableAlibabaDruid`
-- `BeanCapableImportCandidate`
+- `AnnotatedBeanCapableImportBeanDefinitionRegistrar`
 - `ImportBeanDefinitionRegistrar`
 - `DruidDataSourceBeanPostProcessor`
 

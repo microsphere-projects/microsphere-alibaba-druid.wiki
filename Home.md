@@ -4,7 +4,7 @@ Welcome to the **Microsphere [Alibaba Druid](https://github.com/alibaba/druid)**
 
 ## Project Information
 
-- **Current Version:** `0.2.14-SNAPSHOT`
+- **Current Version:** `0.2.17-SNAPSHOT`
 - **Java Compatibility:** Java 17, Java 21, Java 25
 - **License:** Apache License 2.0
 - **Repository:** [microsphere-projects/microsphere-alibaba-druid](https://github.com/microsphere-projects/microsphere-alibaba-druid)
