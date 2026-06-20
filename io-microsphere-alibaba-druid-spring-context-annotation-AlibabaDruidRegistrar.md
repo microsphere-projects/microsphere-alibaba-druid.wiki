@@ -6,7 +6,7 @@
 
 ## Overview
 
-`BeanCapableImportCandidate`
+`AnnotatedBeanCapableImportBeanDefinitionRegistrar` class for Alibaba Druid
 
 ### Example Usage
 <pre>{@code
