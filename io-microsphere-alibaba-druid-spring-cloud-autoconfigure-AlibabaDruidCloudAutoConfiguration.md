@@ -49,16 +49,6 @@ This component is tested and compatible with the following Java versions:
   # this auto-configuration registers Druid features with Spring Cloud Actuator.
 ```
 
-### Method Examples
-
-#### `alibabaDruidFeatures`
-
-```java
-// Registered automatically by Spring Cloud when features are enabled
-  // Exposes "microsphere.alibaba.druid.DruidDataSource" and
-  // "microsphere.alibaba.druid.Filter" named features if the beans are present
-```
-
 ## Usage
 
 ### Maven Dependency
@@ -80,14 +70,6 @@ Add the following dependency to your `pom.xml`:
 ```java
 import io.microsphere.alibaba.druid.spring.cloud.autoconfigure.AlibabaDruidCloudAutoConfiguration;
 ```
-
-## API Reference
-
-### Public Methods
-
-| Method | Description |
-|--------|-------------|
-| `alibabaDruidFeatures` | The bean name of `HasFeatures` |
 
 ## See Also
 
