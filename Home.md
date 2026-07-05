@@ -4,7 +4,7 @@ Welcome to the **Microsphere [Alibaba Druid](https://github.com/alibaba/druid)**
 
 ## Project Information
 
-- **Current Version:** `0.2.17-SNAPSHOT`
+- **Current Version:** `0.2.18-SNAPSHOT`
 - **Java Compatibility:** Java 17, Java 21, Java 25
 - **License:** Apache License 2.0
 - **Repository:** [microsphere-projects/microsphere-alibaba-druid](https://github.com/microsphere-projects/microsphere-alibaba-druid)
@@ -45,7 +45,7 @@ Welcome to the **Microsphere [Alibaba Druid](https://github.com/alibaba/druid)**
 
 **`io.microsphere.alibaba.druid.spring.boot.condition`**
 
-- 🏷️ [ConditionalOnAlibabaDruidAvailable](io-microsphere-alibaba-druid-spring-boot-condition-ConditionalOnAlibabaDruidAvailable) - Annotation - Since 1.0.0
+- 🏷️ [ConditionalOnAlibabaDruidAvailable](io-microsphere-alibaba-druid-spring-boot-condition-ConditionalOnAlibabaDruidAvailable) - Annotation
 - 🏷️ [ConditionalOnAlibabaDruidEnabled](io-microsphere-alibaba-druid-spring-boot-condition-ConditionalOnAlibabaDruidEnabled) - Annotation - Since 1.0.0
 
 **`io.microsphere.alibaba.druid.spring.boot.metadata`**
