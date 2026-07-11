@@ -45,7 +45,7 @@ Welcome to the **Microsphere [Alibaba Druid](https://github.com/alibaba/druid)**
 
 **`io.microsphere.alibaba.druid.spring.boot.condition`**
 
-- 🏷️ [ConditionalOnAlibabaDruidAvailable](io-microsphere-alibaba-druid-spring-boot-condition-ConditionalOnAlibabaDruidAvailable) - Annotation
+- 🏷️ [ConditionalOnAlibabaDruidAvailable](io-microsphere-alibaba-druid-spring-boot-condition-ConditionalOnAlibabaDruidAvailable) - Annotation - Since 1.0.0
 - 🏷️ [ConditionalOnAlibabaDruidEnabled](io-microsphere-alibaba-druid-spring-boot-condition-ConditionalOnAlibabaDruidEnabled) - Annotation - Since 1.0.0
 
 **`io.microsphere.alibaba.druid.spring.boot.metadata`**

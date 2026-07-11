@@ -1,12 +1,17 @@
 # ConditionalOnAlibabaDruidAvailable
 
-**Type:** `Annotation` | **Module:** `microsphere-alibaba-druid-spring-boot` | **Package:** `io.microsphere.alibaba.druid.spring.boot.condition`
+**Type:** `Annotation` | **Module:** `microsphere-alibaba-druid-spring-boot` | **Package:** `io.microsphere.alibaba.druid.spring.boot.condition` | **Since:** `1.0.0`
 
 > **Source:** [`microsphere-alibaba-druid-spring-boot/src/main/java/io/microsphere/alibaba/druid/spring/boot/condition/ConditionalOnAlibabaDruidAvailable.java`](https://github.com/microsphere-projects/microsphere-alibaba-druid/blob/main/microsphere-alibaba-druid-spring-boot/src/main/java/io/microsphere/alibaba/druid/spring/boot/condition/ConditionalOnAlibabaDruidAvailable.java)
 
 ## Overview
 
-`ConditionalOnAlibabaDruidAvailable` is a annotation in the `io.microsphere.alibaba.druid.spring.boot.condition` package of the `microsphere-alibaba-druid-spring-boot` module.
+The composite `Conditional` for Alibaba Druid :
+`ConditionalOnAlibabaDruidEnabled @ConditionalOnAlibabaDruidEnabled` and
+`ConditionalOnClass @ConditionalOnClass` for `DruidDataSource`.
+
+### Example Usage
+<pre>{@code
 
 ### Declaration
 
@@ -14,9 +19,11 @@
 public @interface ConditionalOnAlibabaDruidAvailable
 ```
 
+**Author:** Mercy
+
 ## Version Information
 
-- **Introduced in:** `0.2.18-SNAPSHOT` (current)
+- **Introduced in:** `1.0.0`
 - **Current Project Version:** `0.2.18-SNAPSHOT`
 
 ## Version Compatibility
@@ -28,6 +35,18 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+@ConditionalOnAlibabaDruidAvailable
+  @Configuration
+  public class MyDruidConfiguration {
+      // Beans in this class are only registered when:
+      // 1. DruidDataSource is on the classpath, AND
+      // 2. microsphere.alibaba.druid.enabled=true (or not set)
+  }
+```
 
 ## Usage
 
@@ -50,6 +69,11 @@ Add the following dependency to your `pom.xml`:
 ```java
 import io.microsphere.alibaba.druid.spring.boot.condition.ConditionalOnAlibabaDruidAvailable;
 ```
+
+## See Also
+
+- `ConditionalOnProperty`
+- `ConditionalOnClass`
 
 ---
 
