@@ -112,6 +112,12 @@ from `AlibabaDruidProperties`.
   // Adds configured Filter beans to every DruidDataSource bean before initialization
 `</pre>
 
+
+
+Note: This `@Bean` method is intentionally non-static because it requires
+`AlibabaDruidProperties`; the early-initialization impact on other beans is
+limited since only `DruidDataSource` beans are processed.
+
 #### `druidDataSourcePoolMetadataProvider`
 
 ```java

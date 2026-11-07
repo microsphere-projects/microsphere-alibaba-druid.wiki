@@ -22,6 +22,12 @@ Logging `StatementProxy` `Filter`
   connection.close();
 `</pre>
 
+
+
+**Note**: The executed SQL (which may contain bound parameter values, i.e. potentially
+sensitive data) is logged at DEBUG/TRACE level. Ensure the log level is configured
+appropriately in production environments.
+
 ### Declaration
 
 ```java

@@ -7,7 +7,7 @@
 ## Overview
 
 The `ConditionalOnProperty @ConditionalOnProperty` variant for Alibaba Druid :
-"microsphere.spring.boot.alibaba.druid.enabled" .
+"microsphere.alibaba.druid.enabled" .
 
 ### Example Usage
 <pre>{@code
