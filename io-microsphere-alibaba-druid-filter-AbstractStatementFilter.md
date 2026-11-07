@@ -111,7 +111,7 @@ import io.microsphere.alibaba.druid.filter.AbstractStatementFilter;
 
 | Method | Description |
 |--------|-------------|
-| `init` | Initialize this filter with the given `DataSourceProxy`. |
+| `init` | The default property value of Alibaba Druid statement max cache size : "1024" |
 | `preparedStatement_execute` |  |
 | `preparedStatement_executeQuery` |  |
 | `preparedStatement_executeUpdate` |  |
@@ -134,16 +134,13 @@ import io.microsphere.alibaba.druid.filter.AbstractStatementFilter;
 public final void init(DataSourceProxy dataSource)
 ```
 
-Initialize this filter with the given `DataSourceProxy`.
-Extracts and caches the validation SQL query from the data source if it is a `DruidDataSource`.
+The default property value of Alibaba Druid statement max cache size : "1024"
+/
+public static final String DEFAULT_STATEMENT_MAX_CACHE_SIZE_PROPERTY_VALUE = "1024";
 
-### Example Usage
-<pre>`DruidDataSource druidDataSource = new DruidDataSource();
-  druidDataSource.setValidationQuery("SELECT 1");
-  druidDataSource.getProxyFilters().add(new MyStatementFilter());
-  // init() is called internally by DruidDataSource during initialization
-  druidDataSource.init();
-`</pre>
+/**
+The property name of Alibaba Druid statement max cache size : "microsphere.alibaba.druid.statement.max-cache-size"
+/
 
 ## See Also
 
